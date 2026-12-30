@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Komplett Scraper API by Piloterr – scrape Komplett data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=komplett-scraper"><img src="images/banner.png" alt="Komplett Scraper API by Piloterr – scrape Komplett data as JSON" width="100%"></a>
 </p>
 
 # Komplett Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=komplett-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Komplett Scraper API** lets you extract public data from Komplett as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Komplett Product API** — One product on komplett.no.
-- **Komplett Search API** — Search komplett.no.
+- **Komplett Product API** — Get a Komplett.no product from its URL: name, brand, product number, price in NOK, stock text, images and short description.
+- **Komplett Search API** — Search Komplett.no by keyword or results URL and get product names, brands, item numbers, prices in NOK and stock status.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Komplett Product API](#komplett-product-api) | `/v2/komplett/product` | 200 | One product on komplett.no. query is the full product URL. Prices stay in NOK. iPhone 18 Pro 256GB burgundy is 15990 NOK, displayed 15 990,-, brand Apple, availability 20+ stk. på lager. |
-| [Komplett Search API](#komplett-search-api) | `/v2/komplett/search` | 200 | Search komplett.no. query is a keyword such as iphone, or a full search URL. Prices stay in NOK. |
+| [Komplett Product API](#komplett-product-api) | `/v2/komplett/product` | 200 | Get a Komplett.no product from its URL |
+| [Komplett Search API](#komplett-search-api) | `/v2/komplett/search` | 200 | Search Komplett.no by keyword or results URL and get product names, brands, item numbers, prices in NOK and stock status. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=komplett-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Komplett Product API
 
-One product on komplett.no. query is the full product URL. Prices stay in NOK. iPhone 18 Pro 256GB burgundy is 15990 NOK, displayed 15 990,-, brand Apple, availability 20+ stk. på lager.
+Get a Komplett.no product from its URL: name, brand, product number, price in NOK, stock text, images and short description.
 
 `GET | POST https://api.piloterr.com/v2/komplett/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ One product on komplett.no. query is the full product URL. Prices stay in NOK. i
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full komplett.no product URL. Example: https://www.komplett.no/product/1343855/mobil-tablets-klokker/mobiltelefoner/iphone-18-pro-256gb-burgundy |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed product. Example: false |
+| `query` | string | ✅ | Full komplett.no product URL, containing /product/. |
+| `return_page_source` | boolean | — | Return the page HTML in result instead of the parsed product. |
 
 ### Python example
 
@@ -133,14 +133,14 @@ Example response from the API reference, abridged — real values depend on the 
   "name": "iPhone 18 Pro 256GB (burgundy)",
   "brand": "Apple",
   "image": "https://www.komplett.no/product-media/b2c/en-us/200/1343855.jpg",
-  "price": 15990,
+  "price": 15390,
   "images": [
     "https://www.komplett.no/product-media/b2c/en-us/200/1343855.jpg"
   ],
   "currency": "NOK",
   "description": "Smarttelefon, 6,3\" Super Retina XDR-skjerm, 48+48+48 MP kamera, IP68, 5G",
   "availability": "20+ stk. på lager.",
-  "price_display": "15 990,-"
+  "price_display": "15 390,-"
 }
 ```
 
@@ -148,21 +148,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `sku` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `currency` | string |  |
-| `description` | string |  |
-| `availability` | string |  |
-| `price_display` | string |  |
+| `sku` | string | Komplett product number. |
+| `url` | string | Product page URL. |
+| `name` | string | Product name. |
+| `brand` | string | Manufacturer name. |
+| `image` | string | Main image URL. |
+| `price` | integer | Price in Norwegian kroner. |
+| `images` | string[] | Image URLs, up to 8. |
+| `currency` | string | NOK. |
+| `description` | string | Short summary of the product in Norwegian. |
+| `availability` | string | Stock text as shown on the page, in Norwegian. |
+| `price_display` | string | Price as shown on the page. |
 
 ## Komplett Search API
 
-Search komplett.no. query is a keyword such as iphone, or a full search URL. Prices stay in NOK.
+Search Komplett.no by keyword or results URL and get product names, brands, item numbers, prices in NOK and stock status.
 
 `GET | POST https://api.piloterr.com/v2/komplett/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -170,9 +170,9 @@ Search komplett.no. query is a keyword such as iphone, or a full search URL. Pri
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a full komplett.no search URL. Example: iphone |
-| `page` | number | — | Page number, starting at 1. Komplett embeds only the first page, so page 2 is 404. Example: 1 |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed listing. Example: false |
+| `query` | string | ✅ | A search keyword, or a full komplett.no search results URL. |
+| `page` | number | — | Page number from 1. Only the first page is served: a keyword with page 2 or more returns 404. |
+| `return_page_source` | boolean | — | Return the page HTML in a result field instead of the parsed listing. |
 
 ### Python example
 
@@ -253,23 +253,34 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
+      "sku": "1343856",
+      "url": "https://www.komplett.no/product/1343856/mobil-tablets-klokker/mobiltelefoner/iphone-18-pro-max-256gb-burgundy",
+      "name": "iPhone 18 Pro Max 256GB (burgundy)",
+      "brand": "Apple",
+      "image": "https://www.komplett.no/product-media/b2c/en-us/200/1343856.jpg",
+      "price": 16490,
+      "currency": "NOK",
+      "availability": "20+ stk. på lager.",
+      "price_display": "16 490,-"
+    },
+    {
       "sku": "1343855",
       "url": "https://www.komplett.no/product/1343855/mobil-tablets-klokker/mobiltelefoner/iphone-18-pro-256gb-burgundy",
       "name": "iPhone 18 Pro 256GB (burgundy)",
       "brand": "Apple",
       "image": "https://www.komplett.no/product-media/b2c/en-us/200/1343855.jpg",
-      "price": 15990,
+      "price": 15390,
       "currency": "NOK",
       "availability": "20+ stk. på lager.",
-      "price_display": "15 990,-"
+      "price_display": "15 390,-"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
     "per_page": 24,
-    "total_pages": 20,
-    "total_results": 470
+    "total_pages": 19,
+    "total_results": 440
   }
 }
 ```
@@ -278,7 +289,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products: name, url, sku, brand, price, price_display, currency, image and availability. |
 | `results[].sku` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -288,7 +299,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].currency` | string |  |
 | `results[].availability` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next (always null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -322,7 +333,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Komplett plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Komplett plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=komplett-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -338,7 +349,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/komplett/product` **200**, `/v2/komplett/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/komplett/product` **200**, `/v2/komplett/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=komplett-scraper) for plans.
 
 ### What data does the Komplett API return?
 
@@ -385,20 +396,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=komplett-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=komplett-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=komplett-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=komplett-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Komplett is a trademark of its respective owner. This repository is not affiliated with or endorsed by Komplett. Examples are released under the MIT license.</sub>
